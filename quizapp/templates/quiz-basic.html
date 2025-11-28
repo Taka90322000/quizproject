@@ -1,0 +1,67 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ quizlist.title }}</title>
+    <link rel="stylesheet" href="{% static "css/quiz.css" %}">
+</head>
+
+<body>
+
+    <div class="container" id="container">
+        <!-- 全問題数表示 -->
+        <div class="quiz-info">
+            全 <span id="total-questions"></span> 問
+        </div>
+
+        <h1>{{ quizlist.title }}</h1>
+
+        <div class="quiz-container" id="quiz-container">
+            <div class="question-number" id="question-number"></div>
+            <div class="question" id="question"></div>
+            <div class="grid-container" id="choices-container"></div>
+        </div>
+
+        <div class="result-section" id="answer-section">
+            <h2>回答結果</h2>
+            <p id="answer-result"></p>
+            <div id="explanation"></div>
+            <div id="next-question" onclick="nextQuestion()">次の問題へ</div>
+        </div>
+
+        <div id="final-result" class="final-section">
+            <h2>最終結果</h2>
+            <p id="score"></p>
+            <div id="restart-quiz" onclick="location.href='{% url "quizapp:index" %}'">戻る</div>
+        </div>
+    </div>
+
+    <!-- 先に問題ファイルを読み込む -->
+    <script>
+        let quizData = [];
+        {% for quiz in quizDatalist %}
+        quizData.push({
+            question: "{{ quiz.question }}",
+            choices: [
+            { text: "{{ quiz.select1 }}" },
+            { text: "{{ quiz.select2 }}" },
+            { text: "{{ quiz.select3 }}" },
+            { text: "{{ quiz.select4 }}" },
+            ],
+            correct: {{ quiz.correct }},
+            knowledge: "{{ quiz.knowledge }}",
+        },
+            
+        );
+
+        {% endfor %}
+    </script>
+    <!-- 次にメインのスクリプトを読み込む -->
+     <script src="{% static "js/quiz.js" %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}クイズリスト編集{% endblock %}
+
+{% block contents %}
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    {% if user.is_authenticated %}
+                    <h5 class="m-0">{{ list.title }}</h5>
+                    <p>問題数<strong>{{object_list.count}}</strong>問</p>
+                    {% endif %}
+
+                    <button type="button" class="btn btn-primary" onclick="location.href='{% url "quizapp:quiz_create" list.pk %}'">作成</button>
+                </div>
+                {% if object_list.count != 0 %}
+                <ul class="list-group">
+                    {% for record in object_list %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ record.question| truncatechars:40 }}</span>
+
+                        <div>
+                            <a href="{% url "quizapp:quiz_edit" pk=record.id %}" class="btn btn-sm btn-outline-primary me-2">
+                                編集
+                            </a>
+                            <a href="{% url "quizapp:quiz_delete" pk=record.id %}" class="btn btn-sm btn-outline-danger">
+                                削除
+                            </a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="mt-4" style="text-align:center">クイズが作成されていません。<br>
+                                                          右上の作成ボタンを押して作成してください。</h1>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
